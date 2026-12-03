@@ -1,0 +1,582 @@
+{
+ "tests": [
+  {
+   "id": "T01",
+   "cat": "[RECALC]",
+   "desc": "Default workbook as delivered (simulated automotive data, 24 months, all 4 models, defaults)",
+   "expected": "All checks OK; every forecast, MAD/MSE/RMSE/MAPE/MFE/CFE, next forecast and ranking equal the Python values; recommended = Weighted Moving Average",
+   "actual": "\u2714 All inputs are valid \u2013 results below are up to date. | 128 values compared, 0 mismatches | recommended Weighted Moving Average, next 483.7000",
+   "status": "PASS",
+   "notes": ""
+  },
+  {
+   "id": "T02",
+   "cat": "[RECALC]",
+   "desc": "No unintended Excel errors on any visible cell (default inputs)",
+   "expected": "No division-by-zero, value, reference, name or number error codes in visible cells (N/A gaps only in hidden chart-helper columns)",
+   "actual": "0 visible error cells; recalculation engine reported 33382 formulas",
+   "status": "PASS",
+   "notes": ""
+  },
+  {
+   "id": "T03",
+   "cat": "[RECALC]",
+   "desc": "Worked example \u2013 3-period moving average of 100, 120, 140",
+   "expected": "Forecast for period 4 = 120",
+   "actual": "Moving Average sheet, period 4 forecast = 120.0000",
+   "status": "PASS",
+   "notes": ""
+  },
+  {
+   "id": "T04",
+   "cat": "[RECALC]",
+   "desc": "Worked example \u2013 WMA of 100, 120, 140 with weights 0.20/0.30/0.50 (oldest\u2192newest)",
+   "expected": "Forecast for period 4 = 126",
+   "actual": "Weighted Moving Average sheet, period 4 forecast = 126.0000",
+   "status": "PASS",
+   "notes": ""
+  },
+  {
+   "id": "T05",
+   "cat": "[RECALC]",
+   "desc": "Worked example \u2013 exponential smoothing: previous forecast 100, previous actual 120, \u03b1 = 0.30",
+   "expected": "Forecast for period 3 = 106",
+   "actual": "Exponential Smoothing sheet: F2 = 100.0000, F3 = 106.0000",
+   "status": "PASS",
+   "notes": ""
+  },
+  {
+   "id": "T06",
+   "cat": "[RECALC]",
+   "desc": "Worked example \u2013 linear regression on periods 1\u20134, demand 100, 110, 120, 130",
+   "expected": "Slope = 10, intercept = 90, period-5 forecast = 140",
+   "actual": "Slope = 10.0000, intercept = 90.0000, next-period forecast = 140.0000",
+   "status": "PASS",
+   "notes": ""
+  },
+  {
+   "id": "T07",
+   "cat": "[RECALC]",
+   "desc": "Scenario A - Stable demand: select it as the data source (N = 24, defaults)",
+   "expected": "All values match Python; recommended (MAD) = Exponential Smoothing",
+   "actual": "128 values compared, 0 mismatches; recommended Exponential Smoothing",
+   "status": "PASS",
+   "notes": ""
+  },
+  {
+   "id": "T08",
+   "cat": "[RECALC]",
+   "desc": "Scenario B - Increasing demand: select it as the data source (N = 24, defaults)",
+   "expected": "All values match Python; recommended (MAD) = Linear Regression",
+   "actual": "128 values compared, 0 mismatches; recommended Linear Regression",
+   "status": "PASS",
+   "notes": ""
+  },
+  {
+   "id": "T09",
+   "cat": "[RECALC]",
+   "desc": "Scenario C - Fluctuating demand: select it as the data source (N = 24, defaults)",
+   "expected": "All values match Python; recommended (MAD) = Simple Moving Average",
+   "actual": "128 values compared, 0 mismatches; recommended Simple Moving Average",
+   "status": "PASS",
+   "notes": ""
+  },
+  {
+   "id": "T10",
+   "cat": "[RECALC]",
+   "desc": "Scenario D - Decreasing demand: select it as the data source (N = 24, defaults)",
+   "expected": "All values match Python; recommended (MAD) = Linear Regression",
+   "actual": "128 values compared, 0 mismatches; recommended Linear Regression",
+   "status": "PASS",
+   "notes": ""
+  },
+  {
+   "id": "T11",
+   "cat": "[RECALC]",
+   "desc": "Edge case - Zero demand: select it as the data source (N = 24, defaults)",
+   "expected": "All values match Python; recommended (MAD) = Exponential Smoothing ; zero-demand rows excluded from MAPE only",
+   "actual": "128 values compared, 0 mismatches; recommended Exponential Smoothing; zero-demand periods excluded from MAPE: 5 (expected 5)",
+   "status": "PASS",
+   "notes": ""
+  },
+  {
+   "id": "T12",
+   "cat": "[RECALC]",
+   "desc": "Change the number of observations: Scenario B with N = 20 (first 20 periods used)",
+   "expected": "Window periods 4\u201320, next forecast for period 21, all values match Python",
+   "actual": "Window 4\u201320, 112 values compared, 0 mismatches",
+   "status": "PASS",
+   "notes": ""
+  },
+  {
+   "id": "T13",
+   "cat": "[RECALC]",
+   "desc": "Change moving average window to 5",
+   "expected": "MA starts in period 6; common window becomes periods 6\u201324 for ALL models; values match Python",
+   "actual": "Common window 6\u201324 (19 forecasts); 0 mismatches; recommended Weighted Moving Average",
+   "status": "PASS",
+   "notes": ""
+  },
+  {
+   "id": "T14",
+   "cat": "[RECALC]",
+   "desc": "Change WMA to 4 periods with weights 40/30/20/10% (most recent \u2192 oldest)",
+   "expected": "WMA starts in period 5, window 5\u201324, values match Python",
+   "actual": "Window 5\u201324; 0 mismatches; recommended Weighted Moving Average",
+   "status": "PASS",
+   "notes": ""
+  },
+  {
+   "id": "T15",
+   "cat": "[RECALC]",
+   "desc": "Change alpha to 0.70",
+   "expected": "ES forecasts and metrics match Python with \u03b1 = 0.70",
+   "actual": "0 mismatches; ES MAD = 23.6598",
+   "status": "PASS",
+   "notes": ""
+  },
+  {
+   "id": "T16",
+   "cat": "[RECALC]",
+   "desc": "Select only one model (Exponential Smoothing)",
+   "expected": "Window starts at period 2 (23 forecasts); ES is recommended; other models show 'Not selected' and are not ranked",
+   "actual": "Window 2\u201324 (23); recommended Exponential Smoothing; MA status 'Not selected'",
+   "status": "PASS",
+   "notes": ""
+  },
+  {
+   "id": "T17",
+   "cat": "[RECALC]",
+   "desc": "Select two models (MA + ES) \u2013 multiple selection",
+   "expected": "Window 4\u201324; recommended Simple Moving Average",
+   "actual": "Window 4\u201324; recommended Simple Moving Average",
+   "status": "PASS",
+   "notes": ""
+  },
+  {
+   "id": "T18",
+   "cat": "[RECALC]",
+   "desc": "Deselect the previously recommended model (Weighted Moving Average)",
+   "expected": "Recommendation switches to Simple Moving Average; deselected model is not ranked",
+   "actual": "Recommended Simple Moving Average; Weighted Moving Average rank '\u2014'",
+   "status": "PASS",
+   "notes": ""
+  },
+  {
+   "id": "T19",
+   "cat": "[RECALC]",
+   "desc": "Change recommendation criterion to MSE",
+   "expected": "Ranking by MSE; recommended Weighted Moving Average",
+   "actual": "Recommended Weighted Moving Average; ranks MA=2, WMA=1, ES=3, LR=4",
+   "status": "PASS",
+   "notes": ""
+  },
+  {
+   "id": "T20",
+   "cat": "[RECALC]",
+   "desc": "Change recommendation criterion to RMSE",
+   "expected": "Ranking by RMSE; recommended Weighted Moving Average",
+   "actual": "Recommended Weighted Moving Average; ranks MA=2, WMA=1, ES=3, LR=4",
+   "status": "PASS",
+   "notes": ""
+  },
+  {
+   "id": "T21",
+   "cat": "[RECALC]",
+   "desc": "Change recommendation criterion to MAPE",
+   "expected": "Ranking by MAPE; recommended Weighted Moving Average",
+   "actual": "Recommended Weighted Moving Average; ranks MA=2, WMA=1, ES=3, LR=4",
+   "status": "PASS",
+   "notes": ""
+  },
+  {
+   "id": "T22",
+   "cat": "[RECALC]",
+   "desc": "Change recommendation criterion to Absolute MFE",
+   "expected": "Ranking by Absolute MFE; recommended Weighted Moving Average",
+   "actual": "Recommended Weighted Moving Average; ranks MA=2, WMA=1, ES=3, LR=4",
+   "status": "PASS",
+   "notes": ""
+  },
+  {
+   "id": "T23",
+   "cat": "[RECALC]",
+   "desc": "Replace the entire dataset with 500 new observations (maximum size, decimals) and set N = 500",
+   "expected": "All 4 models calculate 500 periods + next forecast; values match Python",
+   "actual": "2032 values compared, 0 mismatches; recommended Weighted Moving Average; next 2,267.7080",
+   "status": "PASS",
+   "notes": ""
+  },
+  {
+   "id": "T24",
+   "cat": "[RECALC]",
+   "desc": "Paste a different custom dataset (36 periods) and run again",
+   "expected": "Values match Python",
+   "actual": "0 mismatches; recommended Simple Moving Average",
+   "status": "PASS",
+   "notes": ""
+  },
+  {
+   "id": "T25",
+   "cat": "[RECALC]",
+   "desc": "Text entered in a demand cell (period 5 = 'abc')",
+   "expected": "Dashboard blocks the recommendation and shows: \u201c\u2026text value\u2026\u201d; no Excel error codes",
+   "actual": "Status: \u26a0 Historical demand contains missing or invalid observations (1 text value(s)). Enter numbers only. | Recommended model cell: No recommendation | visible errors: 0",
+   "status": "PASS",
+   "notes": ""
+  },
+  {
+   "id": "T26",
+   "cat": "[RECALC]",
+   "desc": "Missing observation inside the dataset (period 10 blank)",
+   "expected": "Dashboard blocks the recommendation and shows: \u201c\u2026missing or invalid observations\u2026\u201d; no Excel error codes",
+   "actual": "Status: \u26a0 Historical demand contains missing or invalid observations (1 blank cell(s) in periods 1 to 24). | Recommended model cell: No recommendation | visible errors: 0",
+   "status": "PASS",
+   "notes": ""
+  },
+  {
+   "id": "T27",
+   "cat": "[RECALC]",
+   "desc": "Negative demand value (period 7 = \u221250)",
+   "expected": "Dashboard blocks the recommendation and shows: \u201c\u2026cannot be negative\u2026\u201d; no Excel error codes",
+   "actual": "Status: \u26a0 Demand cannot be negative (1 negative value(s) found). | Recommended model cell: No recommendation | visible errors: 0",
+   "status": "PASS",
+   "notes": ""
+  },
+  {
+   "id": "T28",
+   "cat": "[RECALC]",
+   "desc": "Data outside the declared count (N = 20 but 24 values pasted)",
+   "expected": "Dashboard blocks the recommendation and shows: \u201c\u2026outside the declared observation count\u2026\u201d; no Excel error codes",
+   "actual": "Status: \u26a0 Historical data outside the declared observation count: 4 value(s) below period 20. Clear them or increase N. | Recommended model cell: No recommendation | visible errors: 0",
+   "status": "PASS",
+   "notes": ""
+  },
+  {
+   "id": "T29",
+   "cat": "[RECALC]",
+   "desc": "Missing historical data (N = 24, input column empty)",
+   "expected": "Dashboard blocks the recommendation and shows: \u201c\u2026missing or invalid observations\u2026\u201d; no Excel error codes",
+   "actual": "Status: \u26a0 Historical demand contains missing or invalid observations (24 blank cell(s) in periods 1 to 24). | Recommended model cell: No recommendation | visible errors: 0",
+   "status": "PASS",
+   "notes": ""
+  },
+  {
+   "id": "T30",
+   "cat": "[RECALC]",
+   "desc": "Invalid observation count (N = 0)",
+   "expected": "Dashboard blocks the recommendation and shows: \u201c\u2026whole number from 1 to 500\u2026\u201d; no Excel error codes",
+   "actual": "Status: \u26a0 Number of observations must be a whole number from 1 to 500. | Recommended model cell: No recommendation | visible errors: 0",
+   "status": "PASS",
+   "notes": ""
+  },
+  {
+   "id": "T31",
+   "cat": "[RECALC]",
+   "desc": "Invalid observation count (N = 'twenty')",
+   "expected": "Dashboard blocks the recommendation and shows: \u201c\u2026whole number from 1 to 500\u2026\u201d; no Excel error codes",
+   "actual": "Status: \u26a0 Number of observations must be a whole number from 1 to 500. | Recommended model cell: No recommendation | visible errors: 0",
+   "status": "PASS",
+   "notes": ""
+  },
+  {
+   "id": "T32",
+   "cat": "[RECALC]",
+   "desc": "Invalid observation count (N = 2.5)",
+   "expected": "Dashboard blocks the recommendation and shows: \u201c\u2026whole number from 1 to 500\u2026\u201d; no Excel error codes",
+   "actual": "Status: \u26a0 Number of observations must be a whole number from 1 to 500. | Recommended model cell: No recommendation | visible errors: 0",
+   "status": "PASS",
+   "notes": ""
+  },
+  {
+   "id": "T33",
+   "cat": "[RECALC]",
+   "desc": "Invalid observation count (N = 501)",
+   "expected": "Dashboard blocks the recommendation and shows: \u201c\u2026whole number from 1 to 500\u2026\u201d; no Excel error codes",
+   "actual": "Status: \u26a0 Number of observations must be a whole number from 1 to 500. | Recommended model cell: No recommendation | visible errors: 0",
+   "status": "PASS",
+   "notes": ""
+  },
+  {
+   "id": "T34",
+   "cat": "[RECALC]",
+   "desc": "Insufficient observations (N = 3)",
+   "expected": "Dashboard blocks the recommendation and shows: \u201c\u2026at least 4 historical observations\u2026\u201d; no Excel error codes",
+   "actual": "Status: \u26a0 Please enter at least 4 historical observations for the selected models. | Recommended model cell: No recommendation | visible errors: 0",
+   "status": "PASS",
+   "notes": ""
+  },
+  {
+   "id": "T35",
+   "cat": "[RECALC]",
+   "desc": "Insufficient for selected models (MA window 6 with N = 6)",
+   "expected": "Dashboard blocks the recommendation and shows: \u201c\u2026moving average window\u2026\u201d; no Excel error codes",
+   "actual": "Status: \u26a0 Moving average window must be a whole number from 1 to 5 (it cannot exceed the data). | Recommended model cell: No recommendation | visible errors: 0",
+   "status": "PASS",
+   "notes": ""
+  },
+  {
+   "id": "T36",
+   "cat": "[RECALC]",
+   "desc": "Moving average window larger than the dataset (n = 30, N = 24)",
+   "expected": "Dashboard blocks the recommendation and shows: \u201c\u2026moving average window\u2026\u201d; no Excel error codes",
+   "actual": "Status: \u26a0 Moving average window must be a whole number from 1 to 23 (it cannot exceed the data). | Recommended model cell: No recommendation | visible errors: 0",
+   "status": "PASS",
+   "notes": ""
+  },
+  {
+   "id": "T37",
+   "cat": "[RECALC]",
+   "desc": "Weights do not add up to 100% (0.5, 0.3, 0.1)",
+   "expected": "Dashboard blocks the recommendation and shows: \u201c\u2026add up to 100%\u2026\u201d; no Excel error codes",
+   "actual": "Status: \u26a0 Weighted moving average weights must be nonnegative and add up to 100% (currently 90.0%). | Recommended model cell: No recommendation | visible errors: 0",
+   "status": "PASS",
+   "notes": ""
+  },
+  {
+   "id": "T38",
+   "cat": "[RECALC]",
+   "desc": "Negative weight (0.6, 0.5, \u22120.1)",
+   "expected": "Dashboard blocks the recommendation and shows: \u201c\u2026nonnegative\u2026\u201d; no Excel error codes",
+   "actual": "Status: \u26a0 Weighted moving average weights must be nonnegative and add up to 100% (currently 110.0%). | Recommended model cell: No recommendation | visible errors: 0",
+   "status": "PASS",
+   "notes": ""
+  },
+  {
+   "id": "T39",
+   "cat": "[RECALC]",
+   "desc": "Weight entered as text",
+   "expected": "Dashboard blocks the recommendation and shows: \u201c\u2026add up to 100%\u2026\u201d; no Excel error codes",
+   "actual": "Status: \u26a0 Weighted moving average weights must be nonnegative and add up to 100% (currently 70.0%). | Recommended model cell: No recommendation | visible errors: 0",
+   "status": "PASS",
+   "notes": ""
+  },
+  {
+   "id": "T40",
+   "cat": "[RECALC]",
+   "desc": "Alpha outside 0\u20131 (\u03b1 = 1.5)",
+   "expected": "Dashboard blocks the recommendation and shows: \u201c\u2026alpha must be between 0 and 1\u2026\u201d; no Excel error codes",
+   "actual": "Status: \u26a0 Alpha must be between 0 and 1. | Recommended model cell: No recommendation | visible errors: 0",
+   "status": "PASS",
+   "notes": ""
+  },
+  {
+   "id": "T41",
+   "cat": "[RECALC]",
+   "desc": "Alpha negative (\u03b1 = \u22120.2)",
+   "expected": "Dashboard blocks the recommendation and shows: \u201c\u2026alpha must be between 0 and 1\u2026\u201d; no Excel error codes",
+   "actual": "Status: \u26a0 Alpha must be between 0 and 1. | Recommended model cell: No recommendation | visible errors: 0",
+   "status": "PASS",
+   "notes": ""
+  },
+  {
+   "id": "T42",
+   "cat": "[RECALC]",
+   "desc": "No forecasting models selected",
+   "expected": "Dashboard blocks the recommendation and shows: \u201c\u2026select at least one forecasting model\u2026\u201d; no Excel error codes",
+   "actual": "Status: \u26a0 Please select at least one forecasting model. | Recommended model cell: No recommendation | visible errors: 0",
+   "status": "PASS",
+   "notes": ""
+  },
+  {
+   "id": "T43",
+   "cat": "[RECALC]",
+   "desc": "Sample dataset shorter than N (Scenario A with N = 30)",
+   "expected": "Dashboard blocks the recommendation and shows: \u201c\u2026has only 24 observations\u2026\u201d; no Excel error codes",
+   "actual": "Status: \u26a0 The selected sample dataset has only 24 observations. Reduce N or choose My data. | Recommended model cell: No recommendation | visible errors: 0",
+   "status": "PASS",
+   "notes": ""
+  },
+  {
+   "id": "T44",
+   "cat": "[RECALC]",
+   "desc": "Invalid alpha while Exponential Smoothing is NOT selected",
+   "expected": "Alpha check shows n/a; other models are still compared and recommended",
+   "actual": "Alpha check: n/a; recommended Weighted Moving Average",
+   "status": "PASS",
+   "notes": ""
+  },
+  {
+   "id": "T45",
+   "cat": "[RECALC]",
+   "desc": "Tied model performance (constant demand of 250 \u2013 every model has zero error)",
+   "expected": "All four models tie at MAD 0; tie message shown; tie broken by RMSE then simplicity \u2192 Simple Moving Average; R\u00b2 shown as N/A",
+   "actual": "Recommended Simple Moving Average; tie note: Tie: 4 models share the best MAD value:  \u2022 Simple Moving Average  \u2022 Weighted Moving Averag\u2026; R\u00b2 cell: N/A (constant demand)",
+   "status": "PASS",
+   "notes": ""
+  },
+  {
+   "id": "T46",
+   "cat": "[RECALC]",
+   "desc": "All demand equal to zero with criterion MAPE (no valid percentage errors)",
+   "expected": "MAPE shows N/A (not 0 or an error); no model is recommended; clear message displayed",
+   "actual": "MAPE cells: ['N/A', 'N/A', 'N/A', 'N/A']; message: No recommendation \u2013 MAPE cannot be calculated because every actual demand value in the evaluation window is ze",
+   "status": "PASS",
+   "notes": ""
+  },
+  {
+   "id": "T47",
+   "cat": "[RECALC]",
+   "desc": "Minimum data case: N = 4 with MA(3) + LR (one common evaluation period)",
+   "expected": "Window = period 4 only (1 forecast); values match Python",
+   "actual": "Window 4\u20134 (1); 0 mismatches",
+   "status": "PASS",
+   "notes": ""
+  },
+  {
+   "id": "T48",
+   "cat": "[RECALC]",
+   "desc": "No look-ahead bias: change the demand of the final period (24) to 9,999",
+   "expected": "Historical forecasts for periods 1\u201324 of all four models are unchanged (only the next-period forecast may change)",
+   "actual": "0 historical forecasts changed; LR next forecast 512.6486 \u2192 2,099.6486",
+   "status": "PASS",
+   "notes": ""
+  },
+  {
+   "id": "T49",
+   "cat": "[RECALC]",
+   "desc": "Run the analysis multiple times (recalculate unchanged workbook again)",
+   "expected": "Identical results; no duplicate sheets or stale values (formula-based \u2013 sheets are never created or deleted)",
+   "actual": "Results identical: True; sheet count 8",
+   "status": "PASS",
+   "notes": ""
+  },
+  {
+   "id": "T50",
+   "cat": "[STRUCT]",
+   "desc": "Workbook contains the eight required worksheets in order",
+   "expected": "Dashboard, Historical Data, Moving Average, Weighted Moving Average, Exponential Smoothing, Linear Regression, Model Comparison, Instructions & Testing",
+   "actual": "Dashboard, Historical Data, Moving Average, Weighted Moving Average, Exponential Smoothing, Linear Regression, Model Comparison, Instructions & Testing",
+   "status": "PASS",
+   "notes": ""
+  },
+  {
+   "id": "T51",
+   "cat": "[STRUCT]",
+   "desc": "Charts exist and reference cells inside this workbook",
+   "expected": "\u2265 8 charts (data, 4 model sheets, 3 comparison); every series reference points to an existing sheet",
+   "actual": "8 charts, 28 distinct series references, 0 invalid",
+   "status": "PASS",
+   "notes": ""
+  },
+  {
+   "id": "T52",
+   "cat": "[STRUCT]",
+   "desc": "No broken references in defined names or formulas",
+   "expected": "0 broken names; recalculation reports no reference errors",
+   "actual": "67 defined names, 0 broken",
+   "status": "PASS",
+   "notes": ""
+  },
+  {
+   "id": "T53",
+   "cat": "[STRUCT]",
+   "desc": "No macros / external dependencies (honest file type)",
+   "expected": ".xlsx without a VBA project, external links or data connections",
+   "actual": "vbaProject parts: 0; externalLinks: 0; connections: 0",
+   "status": "PASS",
+   "notes": ""
+  },
+  {
+   "id": "T54",
+   "cat": "[MATH]",
+   "desc": "Python reference reproduces the four worked examples from the assignment brief",
+   "expected": "MA = 120, WMA = 126, ES = 106, LR slope 10 / intercept 90 / forecast 140",
+   "actual": "All reproduced",
+   "status": "PASS",
+   "notes": ""
+  },
+  {
+   "id": "T55",
+   "cat": "[MATH]",
+   "desc": "Expanding-window regression cross-checked with Python's statistics.linear_regression",
+   "expected": "Forecast for period 24 from periods 1\u201323 identical",
+   "actual": "difference 0.00e+00",
+   "status": "PASS",
+   "notes": ""
+  },
+  {
+   "id": "T56",
+   "cat": "[EXCEL]",
+   "desc": "Open the workbook in Microsoft Excel (Windows / Mac) and confirm it opens without a repair prompt",
+   "expected": "Works as described",
+   "actual": "Not performed \u2013 Microsoft Excel was not available in the development environment",
+   "status": "NOT TESTED",
+   "notes": "Student to verify: Open the file; the Dashboard should show \u2714 All inputs are valid and recommend Weighted Moving Average (MAD 26.85)."
+  },
+  {
+   "id": "T57",
+   "cat": "[EXCEL]",
+   "desc": "Dropdown lists, input-validation pop-ups and hyperlinks in the Excel interface",
+   "expected": "Works as described",
+   "actual": "Not performed \u2013 Microsoft Excel was not available in the development environment",
+   "status": "NOT TESTED",
+   "notes": "Student to verify: Click the Yes/No and criterion cells, type an invalid alpha (e.g. 2) \u2013 Excel should warn; click the navigation links."
+  },
+  {
+   "id": "T58",
+   "cat": "[EXCEL]",
+   "desc": "Visual appearance of charts and conditional formatting in Excel",
+   "expected": "Works as described",
+   "actual": "Not performed \u2013 Microsoft Excel was not available in the development environment",
+   "status": "NOT TESTED",
+   "notes": "Student to verify: Review each sheet; charts should show actual vs forecast lines and the next-period point."
+  },
+  {
+   "id": "T59",
+   "cat": "[EXCEL]",
+   "desc": "Optional VBA wizard (SmartForecast_Wizard.bas)",
+   "expected": "Works as described",
+   "actual": "Not performed \u2013 Microsoft Excel was not available in the development environment",
+   "status": "NOT TESTED",
+   "notes": "Student to verify: Import into the workbook, save as .xlsm, run SmartForecastWizard."
+  }
+ ],
+ "qa": [
+  {
+   "item": "Workbook opens as a valid .xlsx file",
+   "result": "PASS",
+   "how": "Re-opened with openpyxl and LibreOffice Calc; Excel itself not tested"
+  },
+  {
+   "item": "All four forecasting models present",
+   "result": "PASS",
+   "how": "T01, structure test"
+  },
+  {
+   "item": "User can select models / enter N / paste new data / change parameters",
+   "result": "PASS",
+   "how": "Parameter, selection and dataset-replacement tests (inputs changed, workbook recalculated)"
+  },
+  {
+   "item": "Historical forecasts, next-period forecasts and accuracy measures mathematically correct",
+   "result": "PASS",
+   "how": "Compared with independent Python implementation, tolerance 1e-6"
+  },
+  {
+   "item": "Models evaluated over identical periods; no look-ahead bias",
+   "result": "PASS",
+   "how": "Window tests and final-period change test"
+  },
+  {
+   "item": "Recommendation updates dynamically; invalid inputs blocked",
+   "result": "PASS",
+   "how": "Criterion, selection and invalid-input tests"
+  },
+  {
+   "item": "Charts reference the correct data; no broken references; no external dependencies",
+   "result": "PASS",
+   "how": "Structure tests"
+  },
+  {
+   "item": "Sample data, instructions and testing results included",
+   "result": "PASS",
+   "how": "Sections 1\u201310 of this sheet"
+  },
+  {
+   "item": "Automated tests: 55 passed, 0 failed, 4 not tested (Excel UI)",
+   "result": "PASS",
+   "how": "tools/run_tests.py"
+  }
+ ]
+}
