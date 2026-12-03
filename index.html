@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmartForecast – Demand Forecasting &amp; Decision Support</title>
+<meta name="description" content="Formula-based Excel forecasting application for MAN3506 Operations Management: moving average, weighted moving average, exponential smoothing and linear regression with automatic model recommendation.">
+<style>
+  :root { --navy:#1f3864; --navy2:#2f5597; --blue:#ddebf7; --green:#548235; --lgreen:#e2efda; --gray:#f2f2f2; --text:#1d2433; --muted:#5b6475; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: Arial, Helvetica, sans-serif; color:var(--text); background:#fff; line-height:1.55; }
+  header { background:var(--navy); color:#fff; padding:56px 24px 48px; }
+  .wrap { max-width:960px; margin:0 auto; }
+  header h1 { margin:0 0 8px; line-height:1.2; font-size:clamp(28px,4vw,40px); letter-spacing:-0.5px; }
+  header p.sub { margin:0 0 28px; color:#c9d6ee; font-size:17px; }
+  .btn { display:inline-block; padding:14px 22px; border-radius:8px; font-weight:bold; text-decoration:none; font-size:16px; }
+  .btn.primary { background:#fff; color:var(--navy); }
+  .btn.primary:hover { background:var(--blue); }
+  .btn.secondary { color:#fff; border:1px solid #8fa6cf; margin-left:10px; }
+  .btn.secondary:hover { background:var(--navy2); }
+  .meta { margin-top:14px; font-size:13px; color:#c9d6ee; }
+  main { padding:40px 24px 64px; }
+  h2 { color:var(--navy); font-size:22px; margin:40px 0 12px; border-bottom:2px solid var(--gray); padding-bottom:6px; }
+  ol, ul { padding-left:22px; }
+  li { margin:6px 0; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:14px; }
+  .card { background:var(--gray); border-radius:8px; padding:16px 18px; }
+  .card h3 { margin:0 0 6px; font-size:15px; color:var(--navy2); }
+  .card p { margin:0; font-size:14px; color:var(--muted); }
+  .formula { font-family: Consolas, Menlo, monospace; font-size:13px; color:var(--text); }
+  .stats { display:flex; gap:14px; flex-wrap:wrap; }
+  .stat { flex:1 1 160px; border-radius:8px; padding:16px; }
+  .stat b { display:block; font-size:28px; }
+  .pass { background:var(--lgreen); color:var(--green); }
+  .nt { background:#fff2cc; color:#7f6000; }
+  .note { background:var(--blue); border-left:4px solid var(--navy2); padding:14px 16px; border-radius:4px; font-size:14px; }
+  table { border-collapse:collapse; width:100%; font-size:14px; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid #e3e6ec; vertical-align:top; }
+  th { background:var(--gray); color:var(--navy); }
+  footer { border-top:1px solid #e3e6ec; padding:20px 24px; font-size:13px; color:var(--muted); }
+  @media (max-width:520px) { .btn.secondary { margin:10px 0 0; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>SmartForecast – Demand Forecasting &amp; Decision Support</h1>
+    <p class="sub">AI-Developed Operations Management Application | MAN3506</p>
+    <a class="btn primary" href="MAN3506_SmartForecast_Application.xlsx" download>⬇ Download the Excel workbook (.xlsx)</a>
+    <a class="btn secondary" href="vba/SmartForecast_Wizard.bas" download>Optional VBA wizard (.bas)</a>
+    <div class="meta">Formula-based .xlsx · no macros, add-ins or internet needed · Excel 2010+ on Windows and Mac</div>
+  </div>
+</header>
+
+<main class="wrap">
+  <p>SmartForecast builds four classic time-series forecasting models from historical demand. It backtests every selected model on the <strong>same</strong> historical periods, ranks them by an accuracy measure you choose, and recommends the best model together with its next-period forecast. The example data is simulated monthly demand for automotive brake-pad sets.</p>
+
+  <h2>How to use it</h2>
+  <ol>
+    <li><strong>Dashboard → Step 1:</strong> choose Yes/No for each forecasting model.</li>
+    <li><strong>Step 2:</strong> enter how many historical observations you have (up to 500) and the period frequency.</li>
+    <li><strong>Historical Data sheet:</strong> paste demand, oldest first, into the blue column C. You can also pick one of the built-in test datasets under <em>Data source</em>.</li>
+    <li><strong>Step 3 (optional):</strong> change the moving-average window, the weighted-moving-average weights, alpha, or the recommendation criterion.</li>
+    <li>There is no Run button: results recalculate automatically. Read the validation status, the recommendation and the accuracy summary, then open the model sheets and the <em>Model Comparison</em> sheet.</li>
+  </ol>
+
+  <h2>Forecasting models</h2>
+  <div class="grid">
+    <div class="card"><h3>Simple moving average</h3><p class="formula">F(t) = [A(t−1)+…+A(t−n)] ÷ n</p></div>
+    <div class="card"><h3>Weighted moving average</h3><p class="formula">F(t) = Σ w(j)·A(t−j), Σw = 100%</p></div>
+    <div class="card"><h3>Exponential smoothing</h3><p class="formula">F(t) = F(t−1) + α[A(t−1) − F(t−1)]</p></div>
+    <div class="card"><h3>Linear regression</h3><p class="formula">F(t) = a + b·t, fitted on periods 1…t−1 only</p></div>
+  </div>
+
+  <h2>What's inside the workbook</h2>
+  <ul>
+    <li><strong>Eight sheets:</strong> Dashboard, Historical Data, one sheet per model, Model Comparison, and Instructions &amp; Testing.</li>
+    <li><strong>Accuracy measures:</strong> CFE, MFE, MAD, MSE, RMSE and MAPE. Zero-demand periods are excluded from MAPE only, and that count is shown.</li>
+    <li><strong>Fair comparison:</strong> one common evaluation window for all models, with no look-ahead bias.</li>
+    <li><strong>Automatic recommendation:</strong> by MAD (default), MSE, RMSE, MAPE or absolute MFE, with a documented tie-break rule.</li>
+    <li><strong>14 input checks:</strong> missing or text data, negative demand, wrong observation count, invalid weights or alpha, no models selected, and more.</li>
+    <li><strong>Built-in simulated test datasets:</strong> stable, increasing, fluctuating, decreasing and zero-demand.</li>
+  </ul>
+
+  <h2>Testing</h2>
+  <div class="stats">
+    <div class="stat pass"><b>55</b>automated tests passed</div>
+    <div class="stat nt"><b>4</b>Excel-interface checks not yet tested</div>
+  </div>
+  <p>Each test changed the workbook's inputs, recalculated it in LibreOffice Calc, and compared every forecast, accuracy measure, ranking and recommendation with an independent Python implementation (tolerance 1e-6). The full log is in the workbook's <em>Instructions &amp; Testing</em> sheet.</p>
+  <p class="note"><strong>Not yet verified in Microsoft Excel:</strong> opening the file, dropdowns, links, chart appearance and the optional VBA wizard. When the file opens with its default data, the Dashboard should show “All inputs are valid” and recommend <em>Weighted Moving Average</em> (MAD 26.85, next-month forecast 483.70).</p>
+
+  <h2>Files</h2>
+  <table>
+    <tr><th>File</th><th>Purpose</th></tr>
+    <tr><td><a href="MAN3506_SmartForecast_Application.xlsx" download>MAN3506_SmartForecast_Application.xlsx</a></td><td>The application (main deliverable).</td></tr>
+    <tr><td><a href="vba/SmartForecast_Wizard.bas" download>vba/SmartForecast_Wizard.bas</a></td><td>Optional VBA module that adds the pop-up workflow. To use it: Alt+F11 → File → Import, then save as .xlsm. Not tested in Excel.</td></tr>
+  </table>
+</main>
+
+<footer>
+  <div class="wrap">All sample data is simulated. Built with AI assistance (Claude), as the course instructor allowed. Historical forecasting accuracy does not guarantee future performance.</div>
+</footer>
+</body>
+</html>

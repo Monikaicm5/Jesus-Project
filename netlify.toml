@@ -1,0 +1,17 @@
+# Static site: no build step, publish the repository root.
+[build]
+  publish = "."
+  command = ""
+
+# Serve the workbook and VBA module as downloads.
+[[headers]]
+  for = "/*.xlsx"
+  [headers.values]
+    Content-Type = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    Content-Disposition = "attachment; filename=MAN3506_SmartForecast_Application.xlsx"
+
+[[headers]]
+  for = "/vba/*.bas"
+  [headers.values]
+    Content-Type = "text/plain; charset=utf-8"
+    Content-Disposition = "attachment"
